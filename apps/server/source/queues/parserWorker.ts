@@ -127,7 +127,6 @@ export function startParserWorker(): Worker<ParserJobData> {
 				}
 				await dispatchOzonUpdatePipeline();
 			}
-
 			resetIdleTimer();
 			console.log(`[Worker] Задача "${job.name}" успешно завершена`);
 		},
@@ -136,7 +135,6 @@ export function startParserWorker(): Worker<ParserJobData> {
 			concurrency: 1
 		}
 	);
-
 	worker.on("failed", (job, error) => {
 		console.error(`[Worker] Ошибка выполнения задачи ID: ${job?.id}:`, error.message);
 		resetIdleTimer();
